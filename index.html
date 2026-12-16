@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tile &amp; Tell · Pavertown Games</title>
+  <meta name="description" content="A tile puzzle game for Android. Restore Olivebrook’s shops, discover your father’s story, or chase your best score in Classic Mode.">
+  <meta name="theme-color" content="#fff9ee">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #50321f; background: #fff9ee; font: 1rem/1.58 system-ui, sans-serif }
+    header, main, footer { width: min(100% - 2.5rem, 56rem); margin-inline: auto }
+    header, nav, footer { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem }
+    header, footer { justify-content: space-between; padding: 1.25rem 0; font-size: .93rem }
+    header strong { display: flex; align-items: center; gap: .65rem; font-weight: 800 }
+    header strong::before { content: ""; width: 1.2rem; height: 1.2rem; background: conic-gradient(#df5930 25%,#f1bc56 0 50%,#00847a 0 75%,#8aab48 0); border-radius: 22%; transform: rotate(-9deg) }
+    a { color: #006761; font-weight: 650; text-underline-offset: .2em; overflow-wrap: anywhere }
+    a:hover { color: #9e3813 }
+    a:focus-visible { outline: 3px solid #b14c19; outline-offset: 4px }
+    h1 { margin: 0 }
+    img { display: block; width: 100%; height: auto; border-radius: 1.15rem; box-shadow: 0 6px 16px #743a1317 }
+    article { display: grid; gap: 1.65rem 2.7rem; grid-template-columns: 1fr 1fr; padding: 2rem .25rem }
+    section { min-width: 0 }
+    section:last-child { grid-column: 1 / -1; border-top: 1px solid #e8d5b9; padding-top: 1.6rem }
+    h2 { font: bold clamp(1.35rem, 3.2vw, 1.8rem)/1.17 Georgia, serif; color: #713514; margin: 0 0 .65rem }
+    p { margin: 0 }
+    footer { border-top: 1px solid #e8d5b9; padding-bottom: 2rem }
+    @media(max-width: 40rem) {
+      article { grid-template-columns: 1fr; gap: 1.3rem; padding: 1.6rem 0 }
+      header, footer { font-size: .875rem }
+      nav { gap: .4rem 1rem }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Pavertown Games</strong>
+    <nav aria-label="Game information">
+      <a href="#play-games">Google Play Games</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+  </header>
+  <main>
+    <h1><img src="tile-and-tell-olivebrook.jpg" width="1024" height="500" alt="Tile &amp; Tell"></h1>
+    <article aria-label="About Tile and Tell">
+      <section>
+        <h2>One wall at a time</h2>
+        <p>Tile &amp; Tell is a puzzle game for Android. Sofia needs a new wall for her café. Pick colors from her clues, fit the tiles together and choose the grout. As you restore the shops of Olivebrook, you’ll discover what brought your father here.</p>
+      </section>
+      <section>
+        <h2>Try Classic Mode</h2>
+        <p>Start with one, two or three colors. Fill a row or column with a single color to clear it. Can you clear two lines in one move? Leave room for the next piece and see how long you can keep your streak going.</p>
+      </section>
+      <section id="play-games">
+        <h2>Play offline or connect to Google Play Games</h2>
+        <p>You can play without signing in. If you connect, Tile &amp; Tell uses your Play Games profile to sync achievements and eligible Classic scores and show leaderboards. Turn on Cloud saves in Settings to back up your progress and restore it on another device. Our <a href="privacy.html">privacy policy</a> explains what gets saved and <a href="privacy.html#delete-data">how to delete your data</a>.</p>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <span>Tile &amp; Tell · Pavertown Games</span>
+    <a href="mailto:forjohnzoidberg@gmail.com?subject=Tile%20%26%20Tell%20support">Contact support</a>
+  </footer>
+</body>
+</html>
