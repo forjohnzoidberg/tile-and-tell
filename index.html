@@ -25,6 +25,17 @@
     h2 { font: bold clamp(1.35rem, 3.2vw, 1.8rem)/1.17 Georgia, serif; color: #713514; margin: 0 0 .65rem }
     p { margin: 0 }
     footer { border-top: 1px solid #e8d5b9; padding-bottom: 2rem }
+    #test { margin-top: 1rem; padding: clamp(1rem, 3vw, 1.6rem); background: linear-gradient(115deg,#fff2cd,#ffe6bd); border: 1px solid #e9bd7f; border-radius: 1.15rem; box-shadow: 0 5px 14px #743a1310 }
+    #test h2 { margin: 0; font-size: clamp(1.28rem, 3vw, 1.7rem) }
+    #test p { margin: .5rem 0 1rem; line-height: 1.4 }
+    #test button { float: right; margin: -.32rem -.35rem 0 .4rem; min-width: 44px; min-height: 40px; background: transparent; border: none; color: #006761; font: bold .9rem system-ui; cursor: pointer; text-decoration: underline; text-underline-offset: .22em }
+    #test ol { display: grid; grid-template-columns: repeat(3,1fr); gap: .8rem; padding: 0; margin: 0; list-style: none }
+    #test a { display: flex; align-items: center; gap: .65rem; min-height: 3.5rem; height: 100%; padding: .65rem .9rem; border-radius: 1rem; background: linear-gradient(#00847a,#00665e); box-shadow: inset 0 1px 0 #ffffff60,0 3px 0 #004e47; color: white; font-weight: 750; line-height: 1.2; text-decoration: none }
+    #test a:hover { background: #005b54 }
+    #test a:active { transform: translateY(2px); box-shadow: 0 1px 0 #004e47 }
+    #test b { display: grid; place-items: center; flex: none; width: 1.85rem; height: 1.85rem; border-radius: .48rem; background: #ffe6a2; color: #623410; box-shadow: 0 2px 0 #d89746; transform: rotate(-5deg) }
+    #test a::after { content: ""; width: .42rem; height: .42rem; border: solid #fff3d0; border-width: 2px 2px 0 0; transform: rotate(45deg); margin-left: auto; flex: none }
+    @media(max-width: 51rem) { #test ol { grid-template-columns: 1fr } }
     @media(max-width: 40rem) {
       article { grid-template-columns: 1fr; gap: 1.3rem; padding: 1.6rem 0 }
       header, footer { font-size: .875rem }
@@ -42,6 +53,31 @@
   </header>
   <main>
     <h1><img src="tile-and-tell-olivebrook.jpg" width="1024" height="500" alt="Tile &amp; Tell"></h1>
+    <section id="test" aria-labelledby="test-title">
+      <button type="button" hidden></button>
+      <h2 id="test-title" data-ru="Закрытый тест">Android closed test</h2>
+      <p data-ru="Открой ссылки по порядку на Android. Везде выбери тот же аккаунт, что и в Play Маркете.">Follow all three steps in order using the same Google account you use on Google Play.</p>
+      <ol>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://groups.google.com/g/tile-and-tell-alpha/about"><b>1</b><span data-ru="Вступить в группу">Join the group</span></a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://play.google.com/apps/testing/com.pavertown.tileandtell"><b>2</b><span data-ru="Стать тестировщиком">Become a tester</span></a></li>
+        <li><a target="_blank" rel="noopener noreferrer" href="https://play.google.com/store/apps/details?id=com.pavertown.tileandtell"><b>3</b><span data-ru="Скачать игру">Install the game</span></a></li>
+      </ol>
+    </section>
+    <script>
+      const panel = document.querySelector('#test');
+      const toggle = panel.querySelector('button');
+      const labels = panel.querySelectorAll('[data-ru]');
+      labels.forEach(el => el.dataset.en = el.textContent);
+      function setLanguage(lang) {
+        panel.lang = lang;
+        labels.forEach(el => el.textContent = el.dataset[lang]);
+        toggle.textContent = lang === 'ru' ? 'EN' : 'RU';
+        toggle.setAttribute('aria-label', lang === 'ru' ? 'Switch to English' : 'Переключить на русский');
+      }
+      setLanguage(/^ru\b/i.test(navigator.language) ? 'ru' : 'en');
+      toggle.onclick = () => setLanguage(panel.lang === 'ru' ? 'en' : 'ru');
+      toggle.hidden = false;
+    </script>
     <article aria-label="About Tile and Tell">
       <section>
         <h2>One wall at a time</h2>
